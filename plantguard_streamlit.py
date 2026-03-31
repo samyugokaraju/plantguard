@@ -18,24 +18,32 @@ SENSOR_DATA = {
 
 ISSUES = [
     {
+        "label":   "Wilting & dead blooms detected",
+        "effect":  "Multiple roses have dried and died — plant is under stress",
+        "fix":     "Deadhead dried blooms, check watering schedule and soil moisture",
+        "critical": True,
+    },
+    {
         "label":   "Soil too dry (6.56%)",
-        "effect":  "Roots lack water, plant may wilt",
+        "effect":  "Insufficient water is likely causing bloom die-off and stress",
         "fix":     "Water thoroughly until soil is evenly moist",
         "critical": False,
     },
     {
         "label":   "Soil too acidic (pH 2.26)",
-        "effect":  "Limits nutrient absorption",
-        "fix":     "Add small amount of lime to raise pH",
+        "effect":  "Limits nutrient absorption — starving the plant",
+        "fix":     "Add small amount of lime to raise pH toward 6.0–7.0",
         "critical": True,
     },
 ]
 
 INSIGHTS = [
-    "Camera shows healthy green colour — visual health confirmed.",
-    "Low soil moisture detected. Recommend watering soon to prevent wilting.",
-    "Critically low pH (2.26) — nutrient uptake is severely impaired.",
-    "Temperature (22.6°C) and humidity (45%) are within optimal range.",
+    "Camera detects multiple wilted and dried rose blooms — significant flower die-off observed.",
+    "One healthy bloom remaining. Plant is alive but under stress.",
+    "Critically low soil moisture (6.56%) is the likely cause of wilting — water immediately.",
+    "pH of 2.26 is dangerously acidic — nutrients like phosphorus are unavailable, worsening bloom health.",
+    "Leaves appear green and intact — root system likely still viable if treated soon.",
+    "Temperature (22.6°C) and humidity (45%) are within acceptable range.",
 ]
 
 if st.button("🔍 Analyse Plant", use_container_width=True):
@@ -78,13 +86,9 @@ if st.button("🔍 Analyse Plant", use_container_width=True):
     st.subheader("📷 Camera Feed")
     col_img, col_note = st.columns([1, 1])
     with col_img:
-        st.image(
-            "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?w=400&q=80",
-            caption="Sample plant image (Raspberry Pi Camera)",
-            use_container_width=True,
-        )
+        st.image("plant.jpg", caption="Captured via Raspberry Pi Camera", use_container_width=True)
     with col_note:
-        st.success("Plant looks healthy. Leaves are green and vibrant. Continue current care routine.")
+        st.warning("**Wilting detected.** Multiple rose blooms have dried and died. One bloom remains viable. Leaves are still green — act now to save the plant.")
 
     st.divider()
 
