@@ -7,7 +7,6 @@ st.title("🌱 PlantGuard")
 st.caption("Real-Time Plant Health Monitor · Demo Mode")
 st.divider()
 
-# Sample data
 SENSOR_DATA = {
     "temp":     22.6,
     "humidity": 45.0,
@@ -46,17 +45,15 @@ INSIGHTS = [
     "Temperature (22.6°C) and humidity (45%) are within acceptable range.",
 ]
 
-if st.button("🔍 Analyse Plant", use_container_width=True):
+if st.button("▶ Start Testing", use_container_width=True):
 
     with st.spinner("Reading sensors..."):
         time.sleep(1.4)
 
-    # Alerts
-    for issue in ISSUES:
-        if issue["critical"]:
-            st.error(f"🚨 **Critical:** {issue['label']} — {issue['effect']}")
-        else:
-            st.warning(f"⚠️ **Warning:** {issue['label']} — {issue['effect']}")
+    # Camera first
+    st.subheader("📷 Plant Image")
+    st.image("Picture2.jpg", caption="Captured via Raspberry Pi Camera", use_container_width=True)
+    st.warning("**Wilting detected.** Multiple rose blooms have dried and died. One bloom remains viable. Leaves are still green — act now to save the plant.")
 
     st.divider()
 
@@ -68,7 +65,7 @@ if st.button("🔍 Analyse Plant", use_container_width=True):
     c3.metric("Light",       f"{SENSOR_DATA['light']} lux")
 
     c4, c5 = st.columns(2)
-    c4.metric("Soil Moisture", f"{SENSOR_DATA['soil']} %",  delta="Too dry",   delta_color="inverse")
+    c4.metric("Soil Moisture", f"{SENSOR_DATA['soil']} %",  delta="Too dry",    delta_color="inverse")
     c5.metric("pH Level",      f"{SENSOR_DATA['ph']}",      delta="Too acidic", delta_color="inverse")
 
     st.divider()
@@ -82,16 +79,6 @@ if st.button("🔍 Analyse Plant", use_container_width=True):
 
     st.divider()
 
-    # Camera
-    st.subheader("📷 Camera Feed")
-    col_img, col_note = st.columns([1, 1])
-    with col_img:
-        st.image("Picture2.jpg", caption="Captured via Raspberry Pi Camera", use_container_width=True)
-    with col_note:
-        st.warning("**Wilting detected.** Multiple rose blooms have dried and died. One bloom remains viable. Leaves are still green — act now to save the plant.")
-
-    st.divider()
-
     # Smart insights
     st.subheader("🧠 Smart Insights")
     for insight in INSIGHTS:
@@ -99,12 +86,12 @@ if st.button("🔍 Analyse Plant", use_container_width=True):
 
     st.divider()
 
-    # Things to fix
-    st.subheader("🔧 Things to Fix")
-    for issue in ISSUES:
-        if issue["critical"]:
-            st.error(f"**{issue['label']}**\n\n- **Effect:** {issue['effect']}\n- **Fix:** {issue['fix']}")
-        else:
-            st.warning(f"**{issue['label']}**\n\n- **Effect:** {issue['effect']}\n- **Fix:** {issue['fix']}")
-
     st.success("✅ Scan complete — all sensors read.")
+
+    # Actionable items popover
+    with st.popover("🔧 View Action Items", use_container_width=True):
+        for issue in ISSUES:
+            if issue["critical"]:
+                st.error(f"**🚨 {issue['label']}**\n\n- **Effect:** {issue['effect']}\n- **Fix:** {issue['fix']}")
+            else:
+                st.warning(f"**⚠️ {issue['label']}**\n\n- **Effect:** {issue['effect']}\n- **Fix:** {issue['fix']}")
