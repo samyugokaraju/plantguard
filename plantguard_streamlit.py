@@ -86,7 +86,7 @@ if st.button("🔍 Analyse Plant", use_container_width=True):
     st.subheader("📷 Camera Feed")
     col_img, col_note = st.columns([1, 1])
     with col_img:
-        st.image("plant.jpg", caption="Captured via Raspberry Pi Camera", use_container_width=True)
+        st.image("Picture2.jpg", caption="Captured via Raspberry Pi Camera", use_container_width=True)
     with col_note:
         st.warning("**Wilting detected.** Multiple rose blooms have dried and died. One bloom remains viable. Leaves are still green — act now to save the plant.")
 
